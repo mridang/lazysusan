@@ -47,14 +47,6 @@ public final class TenantStatistics {
         return invisibleMessageCount;
     }
 
-    /**
-     * @return Total number of visible messages for the tenant.
-     */
-    @SuppressWarnings("unused")
-    public long getVisibleMessageCount() {
-        return visibleMessageCount;
-    }
-
     @SuppressWarnings("EqualsWhichDoesntCheckParameterClass")
     @Override
     public boolean equals(Object o) {

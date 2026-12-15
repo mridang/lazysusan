@@ -29,7 +29,7 @@ public final class QueueStatistics {
     /**
      * @return {@link TenantStatistics} for each tenant.
      */
-    public Map<String, TenantStatistics> getTenantStatistics() {
-        return tenantStatistics;
+    public java.util.Collection<TenantStatistics> getAllTenantStatistics() {
+        return tenantStatistics.values();
     }
 }

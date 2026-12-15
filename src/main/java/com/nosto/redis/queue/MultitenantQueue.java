@@ -76,8 +76,8 @@ public class MultitenantQueue {
      *        this number is multiplied by the number of shards because each shard is de-queued.
      * @return De-queued messages.
      */
-    public List<TenantMessage> dequeue(Duration messageInvisibilityPeriod, int maximumMessages) {
-        return redisScript.dequeue(Instant.now(), messageInvisibilityPeriod, queueName, maximumMessages);
+    public List<TenantMessage> dequeue(Duration messageInvisibilityPeriod, long maximumMessages) {
+        return redisScript.dequeue(Instant.now(), messageInvisibilityPeriod, queueName, (int) maximumMessages);
     }
 
     /**
@@ -85,16 +85,16 @@ public class MultitenantQueue {
      * @param tenant The tenant associated with the message.
      * @param messageKey The key that identifies the message.
      */
-    public void delete(String tenant, String messageKey) {
-        redisScript.ack(queueName, tenant, messageKey);
+    public void delete(String tenant) {
+        redisScript.ack(queueName, tenant, null);
     }
 
     /**
-     * Fetch a message from the queue. Unlike {@link #dequeue(Duration, int)}, the message does not become invisible.
+     * Fetch a message from the queue. Unlike {@link #dequeue(Duration, long)}, the message does not become invisible.
      * @param tenant The tenant associated with the message.
      * @return A message at the top of the queue, if one exists for the given tenant.
      */
-    public Optional<TenantMessage> peek(String tenant) {
+    public Optional<TenantMessage> peekHead(String tenant) {
         return redisScript.peek(Instant.now(), queueName, tenant);
     }
 
@@ -110,7 +110,7 @@ public class MultitenantQueue {
      * @param tenant The tenant for whom messages will be purged.
      * @return The total number of messages purged.
      */
-    public long purge(String tenant) {
-        return redisScript.purge(queueName, tenant);
+    public int purge(String tenant) {
+        return (int) redisScript.purge(queueName, tenant);
     }
 }

@@ -43,15 +43,15 @@ public final class TenantMessage {
     /**
      * @return A key that identifies the message. Messages with the same key are treated as duplicates.
      */
-    public String getKey() {
+    public String getMessageKey() {
         return key;
     }
 
     /**
      * @return The message payload.
      */
-    public byte[] getPayload() {
-        return payload;
+    public String getPayload() {
+        return new String(payload);
     }
 
     @SuppressWarnings("EqualsWhichDoesntCheckParameterClass")
